@@ -63,6 +63,13 @@ const products: Product[] = [
     image: "/images/gpus/rtx3050.jpg",
     specs: "8GB GDDR6, PCIe 4.0",
   },
+  {
+    id: 5,
+    name: "NVIDIA BUDGET PACK",
+    price: 2,
+    image: "/images/gpus/budget.png",
+    specs: "Nvidia GeForce GT 1030 DDR4 ",
+  },
 ];
 
 export default products;

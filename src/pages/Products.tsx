@@ -1,6 +1,7 @@
+// src/pages/Products.tsx
 import React from "react";
+import products from "../data/products";
 import ProductCard from "../components/ProductCard";
-import productsData from "../data/products";
 
 type ProductsProps = {
   cart: number[];
@@ -9,15 +10,24 @@ type ProductsProps = {
 
 const Products: React.FC<ProductsProps> = ({ cart, setCart }) => {
   const handleAddToCart = (id: number) => {
-    setCart([...cart, id]);
-    alert("Product added to cart!");
+    setCart(prev => [...prev, id]);
+    const product = products.find(p => p.id === id);
+    alert(`${product?.name} added to cart!`);
   };
 
   return (
-    <div className="w-screen min-h-screen bg-gray-900 flex items-center justify-center p-6">
-      <div className="max-w-6xl w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {productsData.map((product) => (
-          <ProductCard key={product.id} {...product} onAddToCart={handleAddToCart} />
+    <div className="w-screen min-h-screen bg-gray-900 flex justify-center p-6">
+      <div className="max-w-6xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            id={product.id}
+            name={product.name}
+            price={product.price}
+            image={product.image}
+            specs={product.specs}
+            onAddToCart={handleAddToCart}
+          />
         ))}
       </div>
     </div>

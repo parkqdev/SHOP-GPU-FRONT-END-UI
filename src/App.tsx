@@ -1,3 +1,4 @@
+// src/App.tsx
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
@@ -15,14 +16,12 @@ const App: React.FC = () => {
     <Router>
       <Navbar cartCount={cart.length} />
       <Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/products" element={<Products cart={cart} setCart={setCart} />} />
-  <Route path="/product/:id" element={<ProductDetails cart={cart} setCart={setCart} />} />
-  <Route path="/cart" element={<Cart cart={cart} setCart={setCart} />} />
-  <Route path="/checkout" element={<Checkout cart={cart} setCart={setCart} />} />
-
-</Routes>
-
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products cart={cart} setCart={setCart} />} />
+        <Route path="/product/:id" element={<ProductDetails cart={cart} setCart={setCart} />} />
+        <Route path="/cart" element={<Cart cart={cart} setCart={setCart} />} />
+        <Route path="/checkout" element={<Checkout cart={cart} setCart={setCart} />} />
+      </Routes>
       <Footer />
     </Router>
   );
